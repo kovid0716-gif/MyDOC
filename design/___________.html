@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Авторизация — MyDoc</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f10dd8ebf8149d33===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#0D9488',
+        'brand-teal-dark': '#0F766E',
+        'mint-bg': '#CCFBF1',
+        'amber-bg': '#FEF3C7',
+        'amber-fg': '#D97706',
+        'red-bg': '#FEE2E2',
+        'red-fg': '#DC2626',
+        'blue-bg': '#DBEAFE',
+        'blue-fg': '#1D4ED8',
+        'pure-white': '#FFFFFF',
+        'light-primary': '#0F766E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D9488',
+        'light-on-primary-container': '#1D1D1D',
+        'light-secondary': '#D97706',
+        'light-on-secondary': '#2A2A2A',
+        'light-secondary-container': '#FEF3C7',
+        'light-on-secondary-container': '#92400E',
+        'light-tertiary': '#1D4ED8',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DBEAFE',
+        'light-on-tertiary-container': '#1E40AF',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#CCFBF1',
+        'light-on-surface-variant': '#606F86',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#2DD4BF',
+        'dark-on-primary': '#042F2E',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#CCFBF1',
+        'dark-secondary': '#FBBF24',
+        'dark-on-secondary': '#451A03',
+        'dark-secondary-container': '#78350F',
+        'dark-on-secondary-container': '#FEF3C7',
+        'dark-tertiary': '#60A5FA',
+        'dark-on-tertiary': '#1B347D',
+        'dark-tertiary-container': '#1D4ED8',
+        'dark-on-tertiary-container': '#DBEAFE',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0F172A',
+        'dark-surface-container-lowest': '#1E293B',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#334155',
+        'dark-surface-container-high': '#475569',
+        'dark-surface-container-highest': '#64748B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#134E4A',
+        'dark-on-surface-variant': '#A7B4C5',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'card-pad': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '15px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col justify-between px-page-margin py-gutter-lg gap-gutter-md">
+
+    <!-- Top Header -->
+    <header class="flex flex-col items-center text-center gap-gutter-sm pt-gutter-sm">
+      <div class="w-12 h-12 rounded-xl bg-mint-bg text-brand-teal-dark flex items-center justify-center border border-light-outline-variant">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">add_box</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-display text-display-lg-mobile text-light-on-surface" data-design-text-token="display-lg-mobile">MyDoc</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Единая платформа для пациентов и врачей
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Auth Card -->
+    <main class="flex flex-col gap-gutter-md flex-1">
+      <!-- Segmented Pill Toggle -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+        <div role="tablist" aria-label="Роль пользователя" class="grid grid-cols-2 gap-gutter-xs p-1 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+          <button role="tab" id="tab-patient" aria-selected="true" onclick="switchRole(&#39;patient&#39;)" class="py-2.5 px-3 rounded-full bg-brand-teal-dark text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Я пациент</span>
+          </button>
+          <button role="tab" id="tab-doctor" aria-selected="false" onclick="switchRole(&#39;doctor&#39;)" class="py-2.5 px-3 rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Я врач</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Form Card -->
+      <section class="bg-pure-white border border-light-outline-variant rounded-xl shadow-sm p-card-pad flex flex-col gap-gutter-md">
+        <!-- Input 1: Phone Number -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Номер телефона (WhatsApp)</span>
+          <div class="flex items-center rounded border border-light-outline-variant bg-pure-white focus-within:border-brand-teal focus-within:ring-1 focus-within:ring-brand-teal overflow-hidden">
+            <div class="flex items-center gap-1.5 pl-3 pr-2.5 py-3 bg-light-surface-container-low border-r border-light-outline-variant shrink-0">
+              <svg class="w-5 h-3.5 rounded-sm shrink-0" viewBox="0 0 20 14" fill="none" aria-hidden="true">
+                <rect width="20" height="14" fill="#00AFCA"></rect>
+                <circle cx="10" cy="7" r="3" fill="#FEC50C"></circle>
+              </svg>
+              <span class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">+7</span>
+            </div>
+            <input type="tel" inputmode="tel" placeholder="(777) 123-45-67" class="w-full px-3 py-3 border-0 bg-transparent font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          </div>
+        </label>
+
+        <!-- Input 2: Password with Eye Toggle -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="w-full flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Пароль</span>
+            <div class="relative flex items-center">
+              <input id="password-input" type="password" value="••••••••" class="w-full pl-3 pr-10 py-3 rounded border border-light-outline-variant bg-pure-white font-body text-body-lg text-light-on-surface focus:border-brand-teal focus:ring-1 focus:ring-brand-teal">
+              <button type="button" onclick="togglePass()" aria-label="Показать или скрыть пароль" class="absolute right-3 text-light-on-surface-variant hover:text-light-on-surface">
+                <span id="eye-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+          <button type="button" class="self-start text-brand-teal-dark hover:text-brand-teal-dark font-label text-label-sm pt-0.5">
+            <span data-design-text-token="label-sm">Войти по одноразовому коду WhatsApp</span>
+          </button>
+        </div>
+
+        <!-- Expandable IIN Search Link -->
+        <div class="pt-gutter-xs border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+          <button type="button" onclick="toggleIin()" class="flex items-center justify-between w-full text-left text-light-on-surface hover:text-brand-teal-dark transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Поиск карточки по ИИН (12 цифр)</span>
+            <span id="iin-chevron" class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="iin-box" class="hidden">
+            <input type="text" inputmode="numeric" maxlength="12" placeholder="900515300123" class="w-full px-3 py-2.5 rounded border border-light-outline-variant bg-light-surface font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-brand-teal focus:ring-1 focus:ring-brand-teal">
+          </div>
+        </div>
+
+        <!-- Primary CTA -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-3.5 rounded bg-brand-teal-dark hover:bg-brand-teal-dark text-light-on-primary transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Войти</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Footer Note -->
+    <footer class="text-center pb-gutter-sm">
+      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+        Прототип хакатона • API v1.1 (UTC+5)
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    function switchRole(role) {
+      const p = document.getElementById('tab-patient');
+      const d = document.getElementById('tab-doctor');
+      if (role === 'patient') {
+        p.setAttribute('aria-selected', 'true');
+        d.setAttribute('aria-selected', 'false');
+        p.className = 'py-2.5 px-3 rounded-full bg-brand-teal-dark text-light-on-primary transition-colors duration-state-change ease-state-change';
+        d.className = 'py-2.5 px-3 rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change';
+      } else {
+        d.setAttribute('aria-selected', 'true');
+        p.setAttribute('aria-selected', 'false');
+        d.className = 'py-2.5 px-3 rounded-full bg-brand-teal-dark text-light-on-primary transition-colors duration-state-change ease-state-change';
+        p.className = 'py-2.5 px-3 rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change';
+      }
+    }
+    function togglePass() {
+      const inp = document.getElementById('password-input');
+      const eye = document.getElementById('eye-icon');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        eye.textContent = 'visibility_off';
+      } else {
+        inp.type = 'password';
+        eye.textContent = 'visibility';
+      }
+    }
+    function toggleIin() {
+      const box = document.getElementById('iin-box');
+      const ch = document.getElementById('iin-chevron');
+      box.classList.toggle('hidden');
+      ch.textContent = box.classList.contains('hidden') ? 'expand_more' : 'expand_less';
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,31 @@
+export const COLORS = {
+  bg: '#F8FAFC',
+  card: '#FFFFFF',
+  border: '#E2E8F0',
+  teal: '#0D9488',
+  tealDark: '#0F766E',
+  tealSoft: '#CCFBF1',
+  tealTint: '#F0FDFA',
+  textPrimary: '#0F172A',
+  textSecondary: '#64748B',
+  textMuted: '#94A3B8',
+  white: '#FFFFFF',
+  amberBg: '#FEF3C7',
+  amberText: '#92400E',
+  blueBg: '#DBEAFE',
+  blueText: '#1E40AF',
+  redBg: '#FEE2E2',
+  redText: '#B91C1C',
+  greenBg: '#DCFCE7',
+  greenText: '#166534',
+  indigoBg: '#E0E7FF',
+  indigoText: '#3730A3',
+  slateBg: '#F1F5F9',
+};
+
+export const RADIUS = {
+  card: 16,
+  button: 12,
+  pill: 999,
+  input: 12,
+};

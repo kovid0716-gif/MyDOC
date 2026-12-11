@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "MyDoc",
+    "slug": "mydoc-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "mydoc",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#F8FAFC",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "kz.mydoc.mobile"
+    },
+    "android": {
+      "package": "kz.mydoc.mobile"
+    },
+    "platforms": ["ios", "android", "web"],
+    "extra": {
+      "apiBaseUrl": "https://api.my-doc.kz/api",
+      "timezone": "Asia/Almaty"
+    }
+  }
+}

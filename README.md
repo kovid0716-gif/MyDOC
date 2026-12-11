@@ -1,11 +1,73 @@
-<div align="center">
+# MyDoc — мобильное приложение пациента и врача (Expo SDK 52 + TypeScript)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Кроссплатформенное мобильное приложение для клиник на базе **React Native (Expo SDK 52)** с прямой интеграцией в **MyDoc REST API v1.1**.
 
-  <h1>Built with AI Studio</h2>
+---
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## 1. Запуск на iPhone и локально через Expo Go
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+Убедитесь, что на компьютере установлен **Node.js 20+**, а на iPhone (или Android) установлено приложение **Expo Go** из App Store / Google Play.
 
-</div>
+```bash
+npm install
+npx expo start --tunnel
+```
+
+После запуска в терминале появится QR-код:
+- **iPhone:** отсканируйте QR-код стандартной камерой iOS — проект автоматически откроется в **Expo Go** (режим `--tunnel` работает даже в разных Wi-Fi сетях и мобильном интернете).
+- **Android:** отсканируйте QR-код внутри приложения **Expo Go**.
+
+> **Важно при переносе из веб-превью AI Studio в чистый Expo-репозиторий:** замените содержимое `package.json` и `tsconfig.json` на Expo-версии (из раздела «Конфигурация для Expo»), затем выполните `npm install && npx expo start --tunnel`.
+
+---
+
+## 2. Скачать готовый Android `.apk` (без Google Play и без токенов)
+
+При каждом `push` в ветку `main` workflow `.github/workflows/build-android.yml` автоматически собирает подписанный release-файл **`mydoc-android.apk`**:
+
+1. Перейдите во вкладку **Releases** справа на главной странице этого GitHub-репозитория и скачайте файл **`mydoc-android.apk`** из последнего релиза.
+2. Либо откройте вкладку **Actions → Build Android APK**, выберите последний успешный запуск и скачайте артефакт **`mydoc-android-apk`**.
+3. Откройте `.apk` на Android-смартфоне и подтвердите установку.
+
+Для облачной сборки через Expo EAS также подготовлен профиль `preview` в `eas.json`:
+```bash
+npx eas build --platform android --profile preview
+```
+
+---
+
+## 3. Тестовые данные для проверки модератором
+
+На экране входа в режиме **«Я пациент»** уже предзаполнены официальные тестовые данные (есть кнопка быстрого заполнения **«Заполнить тестовый вход MD»**):
+
+- **Телефон:** `+7 777 788 8888` (`77777888888`)
+- **Пароль:** `n65E7759`
+- **ИИН (альтернативный вход):** `888888895376` (пациент: *Петров Кирил Иванович*, `id: 169123`)
+
+Для входа в **«Я врач»**: выберите реального специалиста клиники из `/users` и `/userpositions` (например, *Аладинский Вячеслав*, `id: 435`) или переключите роль в профиле.
+
+---
+
+## 4. Подключение к MyDoc REST API v1.1
+
+- **Base URL:** `https://api.my-doc.kz/api`
+- **Заголовок авторизации:** `Authorization: test-hkt-4c3a-8f1e-5d7c-9a2b4e6fqwee` (строго без префикса `Bearer`)
+- **Часовой пояс:** `Asia/Almaty` (UTC+5), формат дат `YYYY-MM-DD` и `YYYY-MM-DD HH:MM:SS`
+- **Глобальная FIFO-очередь `ApiQueue`:** гарантирует паузу минимум **2100 мс** между HTTP-запросами (защита от rate limit 1 req / 2 sec) и кэширует справочники (`/branches`, `/users`, `/userpositions`, `/countries`, `/patientsources`) в `AsyncStorage`.
+
+### Реализованные живые эндпоинты:
+- `GET /branches` — переключение и полная изоляция данных по филиалам (`MD`, `MD - 2`).
+- `GET /patients?phone=...`, `GET /patients?iin=...`, `GET /patients?limit=50` — поиск и авторизация пациента.
+- `GET /bookingservices`, `GET /bookingstaff`, `GET /bookingavailability` — пошаговая онлайн-запись на приём.
+- `POST /appointments`, `PATCH /appointments/{id}`, `DELETE /appointments/{id}` — создание, перенос и отмена записи.
+- `GET /journal` — расписание приёмов пациента и врача с отображением статусов (`1..5`).
+- `GET /patientseeing` — просмотр протоколов осмотров (включая разбор PHP-сериализованных таблиц и HTML).
+- `GET /journalpayments`, `GET /paymentchecks` — история платежей и ссылки на фискальные чеки ОФД.
+
+---
+
+## 5. Согласованные заглушки прототипа (API v1.1)
+
+По согласованию с организатором для методов, отсутствующих в REST API v1.1, реализованы честные демо-заглушки с явной маркировкой в интерфейсе:
+- **Сохранение нового протокола осмотра врача:** сохраняется локально в `AsyncStorage` (отсутствует `POST /patient-seeing`).
+- **Фото и видео УЗИ / Бонусы MD / Онлайн-оплата Kaspi Pay & WebKassa:** интерактивные демонстрационные окна.

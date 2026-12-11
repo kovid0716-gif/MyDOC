@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кабинет врача — MyDoc</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f10dd8ebf8149d33===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#0D9488',
+        'brand-teal-dark': '#0F766E',
+        'mint-bg': '#CCFBF1',
+        'amber-bg': '#FEF3C7',
+        'amber-fg': '#D97706',
+        'red-bg': '#FEE2E2',
+        'red-fg': '#DC2626',
+        'blue-bg': '#DBEAFE',
+        'blue-fg': '#1D4ED8',
+        'pure-white': '#FFFFFF',
+        'light-primary': '#0F766E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D9488',
+        'light-on-primary-container': '#1D1D1D',
+        'light-secondary': '#D97706',
+        'light-on-secondary': '#2A2A2A',
+        'light-secondary-container': '#FEF3C7',
+        'light-on-secondary-container': '#92400E',
+        'light-tertiary': '#1D4ED8',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DBEAFE',
+        'light-on-tertiary-container': '#1E40AF',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#CCFBF1',
+        'light-on-surface-variant': '#606F86',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#2DD4BF',
+        'dark-on-primary': '#042F2E',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#CCFBF1',
+        'dark-secondary': '#FBBF24',
+        'dark-on-secondary': '#451A03',
+        'dark-secondary-container': '#78350F',
+        'dark-on-secondary-container': '#FEF3C7',
+        'dark-tertiary': '#60A5FA',
+        'dark-on-tertiary': '#1B347D',
+        'dark-tertiary-container': '#1D4ED8',
+        'dark-on-tertiary-container': '#DBEAFE',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0F172A',
+        'dark-surface-container-lowest': '#1E293B',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#334155',
+        'dark-surface-container-high': '#475569',
+        'dark-surface-container-highest': '#64748B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#134E4A',
+        'dark-on-surface-variant': '#A7B4C5',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'card-pad': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '15px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col pb-24">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 bg-pure-white border-b border-light-outline-variant px-page-margin py-3 flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Д-р Иванов Иван Иванович • Терапевт</span>
+        <button type="button" aria-label="Переключить роль Пациент / Врач" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface shrink-0">
+          <span class="material-symbols-outlined text-title-md text-brand-teal-dark" aria-hidden="true">swap_horiz</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Пациент / Врач</span>
+        </button>
+      </div>
+
+      <button type="button" onclick="toggleDocBranch()" class="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-mint-bg text-brand-teal-dark border border-light-outline-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+        <span id="doc-branch" class="font-label text-label-sm" data-design-text-token="label-sm">Филиал №1 (доступно: 2 клиники)</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin pt-gutter-md flex flex-col gap-gutter-lg">
+
+      <!-- Calendar Strip -->
+      <section aria-label="Календарь на неделю" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Расписание</h1>
+          <span class="font-label text-label-sm text-brand-teal-dark" data-design-text-token="label-sm">4 записи на день</span>
+        </div>
+
+        <div class="grid grid-cols-5 gap-gutter-xs">
+          <button type="button" class="py-2 px-1 rounded bg-pure-white border border-light-outline-variant text-light-on-surface-variant flex flex-col items-center">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Пн 26</span>
+          </button>
+          <button type="button" class="py-2 px-1 rounded bg-pure-white border border-light-outline-variant text-light-on-surface-variant flex flex-col items-center">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Вт 27</span>
+          </button>
+          <button type="button" class="py-2 px-1 rounded bg-brand-teal-dark text-light-on-primary flex flex-col items-center">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Ср, 28 Окт</span>
+          </button>
+          <button type="button" class="py-2 px-1 rounded bg-pure-white border border-light-outline-variant text-light-on-surface-variant flex flex-col items-center">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Чт 29</span>
+          </button>
+          <button type="button" class="py-2 px-1 rounded bg-pure-white border border-light-outline-variant text-light-on-surface-variant flex flex-col items-center">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Пт 30</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Appointments Timeline List -->
+      <section aria-label="Список приёмов" class="flex flex-col gap-gutter-sm">
+        <!-- Card 1 -->
+        <article class="bg-pure-white border border-light-outline-variant rounded-xl shadow-sm p-card-pad flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">12:00–12:30</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-mint-bg text-brand-teal-dark font-label text-label-sm" data-design-text-token="label-sm">Подтвердил</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Петров Александр Сергеевич</h2>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Первичная консультация</span>
+          </div>
+          <a href="#card-1" class="self-start font-label text-label-sm text-brand-teal-dark hover:text-brand-teal-dark pt-1">
+            <span data-design-text-token="label-sm">Открыть карту →</span>
+          </a>
+        </article>
+
+        <!-- Card 2 (Teal Left Accent Border per User Spec) -->
+        <article class="bg-pure-white border border-light-outline-variant border-l-4 border-l-brand-teal rounded-xl shadow-sm p-card-pad flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-md text-brand-teal-dark tabular-nums" data-design-text-token="mono-md">14:00–14:30</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-bg text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Ожидание</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Смирнова Елена Викторовна</h2>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Повторный приём</span>
+          </div>
+          <button type="button" class="w-full py-2.5 px-3 rounded bg-brand-teal-dark hover:bg-brand-teal-dark text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Начать приём</span>
+          </button>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="bg-pure-white border border-light-outline-variant rounded-xl shadow-sm p-card-pad flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">15:00–15:30</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-blue-bg text-blue-fg font-label text-label-sm" data-design-text-token="label-sm">Предоплата</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Ахметов Данияр</h2>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Консультация</span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Nav Bar (Doctor Mode) -->
+    <nav aria-label="Навигация врача" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-pure-white border-t border-light-outline-variant px-2 py-2 grid grid-cols-3 gap-1">
+      <a href="#schedule" class="flex flex-col items-center justify-center gap-0.5 py-1 text-brand-teal-dark">
+        <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_today</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Расписание</span>
+      </a>
+      <a href="#patients" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Пациенты</span>
+      </a>
+      <a href="#profile" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Профиль</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    let bIdx = 0;
+    const branches = ['Филиал №1 (доступно: 2 клиники)', 'Филиал №2 (доступно: 2 клиники)'];
+    function toggleDocBranch() {
+      bIdx = (bIdx + 1) % branches.length;
+      document.getElementById('doc-branch').textContent = branches[bIdx];
+    }
+  </script>
+
+
+</body></html>

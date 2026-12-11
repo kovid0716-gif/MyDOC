@@ -1,0 +1,8 @@
+{
+  "name": "MyDoc",
+  "description": "Единая медицинская платформа для пациентов и врачей: запись на приём, расписание врача, медкарта и фискальные чеки ОФД.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
